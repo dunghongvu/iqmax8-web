@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bài Test IQ Miễn Phí 30 Câu – Xem Điểm Ngay | IQ MAX8</title>
-<meta name="version" content="1.4">
+<meta name="version" content="1.0">
 <meta name="description" content="Làm bài test IQ miễn phí 30 câu trong 20 phút, xem điểm ngay, không cần đăng ký. Điểm từng kỹ năng và lời giải từng câu.">
 <link rel="canonical" href="https://iqmax8.com/test-iq/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -375,7 +375,7 @@ footer p{margin:.3em 0;max-width:62em}
 <ul class="flinks"><li><a href="/test-iq/">Bài test IQ 30 câu</a></li><li><a href="/test-iq-nhanh/">Test IQ nhanh 10 câu</a></li><li><a href="/tu-duy-logic/">Tư duy logic: 5 dạng bài</a></li><li><a href="/cau-do-logic/">Câu đố logic có đáp án</a></li><li><a href="/cau-do-hack-nao/">Câu đố hack não</a></li><li><a href="/tro-choi-tri-tue/">Trò chơi trí tuệ</a></li><li><a href="/test-eq/">Test EQ tự đánh giá</a></li><li><a href="/iq-trung-binh-nguoi-viet-nam/">IQ trung bình người Việt</a></li></ul>
 </div></footer>
 
-<script>window.PAGE={"view": "test", "title": "Bài Test IQ Miễn Phí 30 Câu – Xem Điểm Ngay | IQ MAX8", "slug": "test-iq", "quick": false};</script>
+<script>window.PAGE={"view": "test", "title": "Bài Test IQ Miễn Phí 30 Câu – Xem Điểm Ngay | IQ MAX8", "slug": "test-iq", "quick": false, "article": false};</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1193,7 +1193,7 @@ function route(){
   const TV={play:'play_view',learn:'lesson_view',rank:'rank_view',support:'support_view'};if(TV[v])trk(TV[v]);
 }
 applyLang();
-addEventListener('hashchange',route);route();trk('view');if(isStandalone())trk('pwa_open');drawInstall();
+addEventListener('hashchange',route);route();trk('view');if(window.PAGE&&PAGE.article)trk('article_view');if(isStandalone())trk('pwa_open');drawInstall();
 }
 </script>
 </body>

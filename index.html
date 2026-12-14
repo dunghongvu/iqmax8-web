@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bài Test IQ Miễn Phí 30 Câu – Xem Điểm Ngay | IQ MAX8</title>
-<meta name="version" content="1.4">
+<meta name="version" content="1.0">
 <meta name="description" content="Làm bài test IQ miễn phí 30 câu, xem điểm ngay, không cần đăng ký. Câu đố tư duy mỗi ngày và 5 dạng tư duy logic có lời giải.">
 <link rel="canonical" href="https://iqmax8.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1196,7 +1196,7 @@ function route(){
   const TV={play:'play_view',learn:'lesson_view',rank:'rank_view',support:'support_view'};if(TV[v])trk(TV[v]);
 }
 applyLang();
-addEventListener('hashchange',route);route();trk('view');if(isStandalone())trk('pwa_open');drawInstall();
+addEventListener('hashchange',route);route();trk('view');if(window.PAGE&&PAGE.article)trk('article_view');if(isStandalone())trk('pwa_open');drawInstall();
 }
 </script>
 </body>

@@ -1,0 +1,24 @@
+{
+  "name": "IQ MAX8 – Chơi, học, thi tư duy",
+  "short_name": "IQ MAX8",
+  "description": "Câu đố tư duy mỗi ngày, 5 dạng bài có lời giải, bài thi 30 câu xem điểm ngay.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffaf5",
+  "theme_color": "#ffeedd",
+  "lang": "vi",
+  "categories": ["education", "games"],
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Câu đố hôm nay", "url": "/?source=pwa#home", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Thi 30 câu", "url": "/?source=pwa#test", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Bảng xếp hạng", "url": "/?source=pwa#rank", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

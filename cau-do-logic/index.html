@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Câu Đố Logic, Câu Đố Tư Duy Có Đáp Án | IQ MAX8</title>
-<meta name="version" content="1.0">
+<meta name="version" content="1.4">
 <meta name="description" content="Câu đố logic và câu đố tư duy có đáp án, mỗi ngày một câu mới. Giải ngay trên web, xem lời giải, giữ chuỗi ngày. Miễn phí.">
 <link rel="canonical" href="https://iqmax8.com/cau-do-logic/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -202,6 +202,19 @@ nav a.on{background:var(--os);color:var(--on-os)}
 </section>
 
 <style>
+.eqbar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 14px}.eqbar i{display:block;height:100%;background:var(--os)}
+.eqq{font-size:clamp(19px,2.4vw,24px);font-weight:600;line-height:1.35;margin:.2em 0 .8em;min-height:2.7em}
+.eqopts{display:grid;gap:10px;max-width:560px}
+.eqo{display:flex;align-items:center;justify-content:flex-start;text-align:left;font:inherit;font-size:16px;padding:13px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;color:inherit}
+.eqo b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--alt);margin-right:8px;font-size:14px}
+.eqo:hover{border-color:var(--os)}.eqo.on{border-color:var(--os);background:var(--soft)}
+</style>
+<section class="view" id="v-eq">
+<div class="sub"><div class="wrap"><h2 class="vh1" data-t="nav.eq">Test EQ</h2><p data-t="eq.sub">25 câu tự đánh giá trí tuệ cảm xúc, 5 kỹ năng, kèm gợi ý luyện tập.</p></div></div>
+<div class="wrap"><div class="stage" id="eqstage" style="margin-top:24px"></div></div>
+</section>
+
+<style>
 .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
 .scard{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:22px}
 .scard h2{margin:.1em 0 .4em}
@@ -255,7 +268,7 @@ nav a.on{background:var(--os);color:var(--on-os)}
 .inst .x{margin-left:auto;background:transparent;color:var(--mut);min-height:36px;padding:4px 8px}
 .seoc{padding:8px 0 40px}.seoc h2{margin-top:1.2em}.seoc p,.seoc li{max-width:760px}
 .seoc details{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;max-width:760px}.seoc summary{cursor:pointer;font-weight:700}
-.seop{padding:22px 0 6px}.seop h1{font-size:clamp(28px,4.4vw,44px)}.seop p,.seop li{max-width:780px}.seop .cta{margin:10px 0 4px}
+.seop{padding:22px 0 6px}.seop h2{margin-top:1.2em}.seop h1{font-size:clamp(28px,4.4vw,44px)}.seop p,.seop li{max-width:780px}.seop .cta{margin:10px 0 4px}
 .seop table{border-collapse:collapse;margin:10px 0;max-width:780px;width:100%}.seop td,.seop th{border:1px solid var(--line);padding:8px 10px;text-align:left}
 .flinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:0;list-style:none}.flinks a{color:#ffc795}
 html:not([lang=vi]) .seoc,html:not([lang=vi]) .seop{display:none}
@@ -328,7 +341,7 @@ footer p{margin:.3em 0;max-width:62em}
   nav a::before{font-size:18px;line-height:1;margin-bottom:3px}
   nav a[data-v=home]::before{content:"🏠"}nav a[data-v=play]::before{content:"🎮"}nav a[data-v=learn]::before{content:"📘"}nav a[data-v=test]::before{content:"⏱"}nav a[data-v=rank]::before{content:"🏆"}nav a[data-v=support]::before{content:"☕"}
   body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
-  .sub{padding:14px 0 12px}.sub h1{font-size:28px;margin-bottom:.15em}.sub p{font-size:14px;margin:0}
+  .sub{padding:14px 0 12px}.sub h1,.sub .vh1{font-size:28px;margin-bottom:.15em}.sub p{font-size:14px;margin:0}
   .stage{padding:12px;border-radius:16px;margin-bottom:24px;scroll-margin-top:60px}
   .lv{gap:5px;margin-bottom:8px}.lv button{min-height:36px;padding:4px 10px;font-size:14px}
   .q .qp{font-size:16px;margin:0 0 8px;line-height:1.3}
@@ -351,10 +364,10 @@ footer p{margin:.3em 0;max-width:62em}
 <p><b data-t="foot1">IQ MAX8 – sản phẩm của Hồng Vũ AI Media Group.</b></p>
 <p data-t="foot2">Bài thi dùng để luyện tập và giải trí, không phải công cụ chẩn đoán tâm lý hay y khoa, không dùng cho tuyển dụng. "Điểm tư duy" là thang thử nghiệm, chưa quy đổi ra điểm IQ vì chưa đủ dữ liệu chuẩn hóa. Dành cho người từ 13 tuổi. Web đếm lượt truy cập ẩn danh: không dùng cookie, không lưu địa chỉ IP hay danh tính.</p>
 <p><a href="#support" style="color:#ffc795" data-t="foot3">Ủng hộ nhóm phát triển IQ MAX8 →</a></p>
-<ul class="flinks"><li><a href="/test-iq/">Bài test IQ 30 câu</a></li><li><a href="/tu-duy-logic/">Tư duy logic: 5 dạng bài</a></li><li><a href="/cau-do-logic/">Câu đố logic có đáp án</a></li><li><a href="/cau-do-hack-nao/">Câu đố hack não</a></li><li><a href="/tro-choi-tri-tue/">Trò chơi trí tuệ</a></li></ul>
+<ul class="flinks"><li><a href="/test-iq/">Bài test IQ 30 câu</a></li><li><a href="/test-iq-nhanh/">Test IQ nhanh 10 câu</a></li><li><a href="/tu-duy-logic/">Tư duy logic: 5 dạng bài</a></li><li><a href="/cau-do-logic/">Câu đố logic có đáp án</a></li><li><a href="/cau-do-hack-nao/">Câu đố hack não</a></li><li><a href="/tro-choi-tri-tue/">Trò chơi trí tuệ</a></li><li><a href="/test-eq/">Test EQ tự đánh giá</a></li><li><a href="/iq-trung-binh-nguoi-viet-nam/">IQ trung bình người Việt</a></li></ul>
 </div></footer>
 
-<script>window.PAGE={"view": "play", "title": "Câu Đố Logic, Câu Đố Tư Duy Có Đáp Án | IQ MAX8", "slug": "cau-do-logic"};</script>
+<script>window.PAGE={"view": "play", "title": "Câu Đố Logic, Câu Đố Tư Duy Có Đáp Án | IQ MAX8", "slug": "cau-do-logic", "quick": false};</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -390,7 +403,8 @@ NS:{w:'Tư duy số và khả năng tìm quy luật.',s:['Tính hiệu giữa ha
 SR:{w:'Tư duy không gian: hình dung một vật khi xoay.',s:['Chọn một điểm mốc trên hình mẫu, ví dụ phần nhô ra.','Xoay trong đầu từng bước 90°, theo dõi điểm mốc.','Phân biệt xoay và lật: hình lật như soi gương không bao giờ khớp, dù xoay thế nào.','Loại dần các đáp án bị lệch một ô.'],tip:'Nghiêng đầu theo hình cũng được – miễn là không "lật" trong đầu.'},
 OD:{w:'Khả năng phân loại và tìm điểm chung.',s:['Đếm: số cạnh, số chấm, số phần tử.','So sánh từng cặp để tìm điểm chung của đa số.','Hình khác loại là hình duy nhất phá vỡ điểm chung đó.'],tip:'Điểm chung có thể là một mối quan hệ (số chấm bằng số cạnh), không chỉ là một con số.'},
 CT:{w:'Sự cẩn thận và cách đếm có hệ thống.',s:['Đếm theo từng cỡ, từ nhỏ đến lớn.','Lưới m×n ô vuông: cỡ k×k có (m−k+1)×(n−k+1) hình.','Tam giác chia nhỏ: đếm riêng tam giác hướng lên và hướng xuống.','Cộng tất cả các cỡ.'],tip:'Hay sai nhất là quên hình lớn nhất – chính là đường bao ngoài.'}},
-'t.h':'Bài thi tư duy 30 câu','t.chips':['30 câu','20 phút','5 dạng','Dễ → Khó','Miễn phí'],'t.p1':'Mỗi câu có 6 đáp án. Bạn có thể bỏ qua và quay lại bất kỳ câu nào. Hết 20 phút, bài tự nộp. Làm ở nơi yên tĩnh, không dùng máy tính bỏ túi.','t.p2':'Kết quả là "điểm tư duy" thang 100 (thử nghiệm) cùng điểm từng kỹ năng – chưa phải điểm IQ, vì cần đủ dữ liệu người làm để chuẩn hóa. Bài thi để luyện tập và giải trí, không phải công cụ chẩn đoán. Dành cho người từ 13 tuổi.','t.start':'Bắt đầu thi','t.best':n=>`Điểm cao nhất của bạn: ${n}/100`,
+'t.h':'Bài thi tư duy 30 câu','t.chips':['30 câu','20 phút','5 dạng','Dễ → Khó','Miễn phí'],'t.p1':'Mỗi câu có 6 đáp án. Bạn có thể bỏ qua và quay lại bất kỳ câu nào. Hết 20 phút, bài tự nộp. Làm ở nơi yên tĩnh, không dùng máy tính bỏ túi.','t.p2':'Kết quả là "điểm tư duy" thang 100 (thử nghiệm) cùng điểm từng kỹ năng – chưa phải điểm IQ, vì cần đủ dữ liệu người làm để chuẩn hóa. Bài thi để luyện tập và giải trí, không phải công cụ chẩn đoán. Dành cho người từ 13 tuổi.','nav.eq':'Test EQ','eq.sub':'25 câu tự đánh giá trí tuệ cảm xúc, 5 kỹ năng, kèm gợi ý luyện tập.','q.h':'Bài test IQ nhanh 10 câu','q.chips':['10 câu','5 phút','5 dạng','Dễ → Khó','Miễn phí'],'q.p1':'Bản rút gọn của bài thi 30 câu: 3 câu dễ, 4 câu vừa, 3 câu khó, đủ 5 dạng tư duy. Hết 5 phút bài tự nộp.','q.p2':'Điểm bài nhanh chỉ để tham khảo: không lên bảng xếp hạng, không cấp giấy chứng nhận. Muốn điểm đầy đủ hơn, hãy làm bài 30 câu.','q.start':'Bắt đầu bài nhanh','q.full':'Làm bài đầy đủ 30 câu','q.try':'Bài nhanh 10 câu (5 phút)','q.note':'Đây là điểm bài nhanh 10 câu, chỉ để tham khảo. Bài 30 câu cho điểm ổn định hơn, có giấy chứng nhận và bảng xếp hạng tuần.','q.line':(r,t)=>`Đúng ${r}/10 câu · Thời gian ${t}`,'q.text':(s,r)=>`Mình vừa đạt ${s}/100 điểm ở bài test IQ nhanh 10 câu của IQ MAX8 (đúng ${r}/10). Bạn thử 5 phút xem? 👉 iqmax8.com/test-iq-nhanh/`,
+'t.start':'Bắt đầu thi','t.best':n=>`Điểm cao nhất của bạn: ${n}/100`,
 qn:(i,n)=>`Câu ${i}/${n}`,prev:'← Câu trước',next:'Câu sau →',review:'Xem lại',submit:d=>`Nộp bài (${d}/30)`,'c.h':'Nộp bài?','c.p':n=>`Bạn còn ${n} câu chưa làm – câu chưa làm tính là sai.`,yes:'Nộp ngay',no:'Làm tiếp',qa:n=>`Câu ${n}`,
 'r.score':'Điểm tư duy',RK:['Xuất sắc','Sắc bén','Vững vàng','Khởi động'],'r.line':(r,t)=>`Đúng ${r}/30 câu · Thời gian ${t}`,'r.note':'Câu khó được tính nhiều điểm hơn (dễ ×1, vừa ×2, khó ×3). Thang thử nghiệm, chưa phải điểm IQ.','r.skills':'Điểm theo kỹ năng','r.share':'Chia sẻ','r.text':(s,r,k)=>`Mình vừa đạt ${s}/100 điểm tư duy (đúng ${r}/30 câu, hạng "${k}") ở bài thi 30 câu của IQ MAX8. Bạn thử xem được bao nhiêu? 👉 iqmax8.com`,'r.copy':'Sao chép lời mời','r.copied':'Đã sao chép','r.copyfail':'Hãy chọn và sao chép đoạn chữ ở trên','r.again':'Thi lại (đề mới)','r.rev':'Xem lại từng câu','r.item':(i,ty,lv,a,b)=>`Câu ${i} · ${ty} · ${lv} – bạn chọn ${a}, đáp án ${b}`,'r.blank':'(bỏ trống)',loc:'vi-VN'},
 
@@ -423,7 +437,8 @@ NS:{w:'Number sense and finding rules.',s:['Work out the difference between neig
 SR:{w:'Spatial thinking: picturing an object as it turns.',s:['Pick a landmark on the model, such as the part that sticks out.','Turn it 90° at a time in your head and follow the landmark.','Rotation vs. flip: a mirror image never matches, however you turn it.','Rule out answers that have one square out of place.'],tip:"Tilting your head is fine – just don't flip the shape in your mind."},
 OD:{w:'Classifying things and finding what they share.',s:['Count: sides, dots, parts.','Compare in pairs to find what most of them have in common.','The odd one out is the only one that breaks that rule.'],tip:'What they share can be a relationship (dots equal sides), not just a number.'},
 CT:{w:'Care and counting systematically.',s:['Count by size, from small to large.','In an m×n grid there are (m−k+1)×(n−k+1) squares of size k×k.','In a divided triangle, count the triangles pointing up and pointing down separately.','Add up all the sizes.'],tip:'The most common mistake is forgetting the biggest one – the outline itself.'}},
-'t.h':'30-question thinking test','t.chips':['30 questions','20 minutes','5 types','Easy → Hard','Free'],'t.p1':"Each question has 6 answers. You can skip and come back to any question. The test submits itself after 20 minutes. Find a quiet spot and don't use a calculator.",'t.p2':'Your result is an experimental "thinking score" out of 100, plus a score for each skill – not an IQ score, because standardizing needs enough real test-takers. For practice and fun, not a diagnostic tool. For ages 13 and up.','t.start':'Start the test','t.best':n=>`Your best: ${n}/100`,
+'t.h':'30-question thinking test','t.chips':['30 questions','20 minutes','5 types','Easy → Hard','Free'],'t.p1':"Each question has 6 answers. You can skip and come back to any question. The test submits itself after 20 minutes. Find a quiet spot and don't use a calculator.",'t.p2':'Your result is an experimental "thinking score" out of 100, plus a score for each skill – not an IQ score, because standardizing needs enough real test-takers. For practice and fun, not a diagnostic tool. For ages 13 and up.','nav.eq':'EQ test','eq.sub':'25 self-assessment statements on emotional intelligence, 5 skills, with practice ideas.','q.h':'Quick 10-question test','q.chips':['10 questions','5 minutes','5 types','Easy → Hard','Free'],'q.p1':'A short version of the 30-question test: 3 easy, 4 medium and 3 hard questions covering all 5 types. It submits itself after 5 minutes.','q.p2':'The quick score is for reference only: it does not go on the leaderboard and has no certificate. Take the 30-question test for a fuller score.','q.start':'Start the quick test','q.full':'Take the full 30-question test','q.try':'Quick 10-question test (5 min)','q.note':'This is a quick 10-question score, for reference only. The 30-question test gives a steadier score, a certificate and the weekly leaderboard.','q.line':(r,t)=>`${r}/10 correct · Time ${t}`,'q.text':(s,r)=>`I just scored ${s}/100 on the IQ MAX8 quick 10-question test (${r}/10 correct). Try it in 5 minutes 👉 iqmax8.com/test-iq-nhanh/`,
+'t.start':'Start the test','t.best':n=>`Your best: ${n}/100`,
 qn:(i,n)=>`Question ${i}/${n}`,prev:'← Previous',next:'Next →',review:'Review',submit:d=>`Submit (${d}/30)`,'c.h':'Submit now?','c.p':n=>`You have ${n} unanswered question${n===1?'':'s'} – they count as wrong.`,yes:'Submit',no:'Keep going',qa:n=>`Question ${n}`,
 'r.score':'Thinking score',RK:['Excellent','Sharp','Solid','Warming up'],'r.line':(r,t)=>`${r}/30 correct · Time ${t}`,'r.note':'Harder questions count more (easy ×1, medium ×2, hard ×3). Experimental scale, not an IQ score.','r.skills':'Score by skill','r.share':'Share','r.text':(s,r,k)=>`I just scored ${s}/100 on the IQ MAX8 30-question thinking test (${r}/30 correct, rank "${k}"). How will you do? 👉 iqmax8.com`,'r.copy':'Copy invite','r.copied':'Copied','r.copyfail':'Select and copy the text above','r.again':'Retake (new questions)','r.rev':'Review each question','r.item':(i,ty,lv,a,b)=>`Q${i} · ${ty} · ${lv} – you chose ${a}, answer ${b}`,'r.blank':'(blank)',loc:'en-GB'},
 
@@ -456,7 +471,8 @@ NS:{w:'数感与找规律的能力。',s:['算出相邻两个数的差。','差�
 SR:{w:'空间思维：想象物体旋转后的样子。',s:['在样图上选一个参照点，例如突出的部分。','在脑中每次旋转90°，跟踪参照点。','区分旋转和翻转：镜像图形无论怎么转都不会重合。','排除有一个方块错位的选项。'],tip:'歪头看也可以——只要别在脑中把图形翻过来。'},
 OD:{w:'分类与找共同点的能力。',s:['数一数：边数、点数、部件数。','两两比较，找出多数图形的共同点。','唯一不符合这个共同点的就是答案。'],tip:'共同点可以是一种关系（点数等于边数），不只是一个数字。'},
 CT:{w:'细心和有条理地计数。',s:['按大小分别数，从小到大。','m×n 的方格中，k×k 的正方形有 (m−k+1)×(n−k+1) 个。','切分的大三角形：朝上和朝下的三角形分开数。','把各种大小加起来。'],tip:'最常见的错误是漏掉最大的那个——就是外框本身。'}},
-'t.h':'30题思维测试','t.chips':['30题','20分钟','5种题型','由易到难','免费'],'t.p1':'每题有6个选项。可以跳过，随时回到任意一题。20分钟到时自动交卷。请在安静的地方作答，不要使用计算器。','t.p2':'结果是满分100的试验性“思维得分”及各技能得分——不是智商分数，因为标准化需要足够多的真实答题者。仅供练习和娱乐，不是诊断工具。适合13岁及以上。','t.start':'开始测试','t.best':n=>`你的最高分：${n}/100`,
+'t.h':'30题思维测试','t.chips':['30题','20分钟','5种题型','由易到难','免费'],'t.p1':'每题有6个选项。可以跳过，随时回到任意一题。20分钟到时自动交卷。请在安静的地方作答，不要使用计算器。','t.p2':'结果是满分100的试验性“思维得分”及各技能得分——不是智商分数，因为标准化需要足够多的真实答题者。仅供练习和娱乐，不是诊断工具。适合13岁及以上。','nav.eq':'情商测试','eq.sub':'25道情商自评题，5项能力，附练习建议。','q.h':'10题快速测试','q.chips':['10题','5分钟','5种题型','由易到难','免费'],'q.p1':'30题测试的简短版：3道易、4道中、3道难，涵盖5种题型。5分钟到时自动交卷。','q.p2':'快速测试得分仅供参考：不上排行榜，不发证书。想要更完整的得分，请做30题测试。','q.start':'开始快速测试','q.full':'做完整的30题测试','q.try':'10题快速测试（5分钟）','q.note':'这是10题快速测试的得分，仅供参考。30题测试得分更稳定，并有证书和每周排行榜。','q.line':(r,t)=>`答对 ${r}/10 题 · 用时 ${t}`,'q.text':(s,r)=>`我刚在 IQ MAX8 的10题快速测试中拿到 ${s}/100 分（答对 ${r}/10）。花5分钟试试？👉 iqmax8.com/test-iq-nhanh/`,
+'t.start':'开始测试','t.best':n=>`你的最高分：${n}/100`,
 qn:(i,n)=>`第 ${i}/${n} 题`,prev:'← 上一题',next:'下一题 →',review:'检查',submit:d=>`交卷（${d}/30）`,'c.h':'确定交卷？','c.p':n=>`还有 ${n} 题未答——未答按错误计算。`,yes:'交卷',no:'继续作答',qa:n=>`第 ${n} 题`,
 'r.score':'思维得分',RK:['卓越','敏锐','扎实','热身'],'r.line':(r,t)=>`答对 ${r}/30 题 · 用时 ${t}`,'r.note':'难题分值更高（简单×1、中等×2、困难×3）。试验性评分，不是智商分数。','r.skills':'各技能得分','r.share':'分享','r.text':(s,r,k)=>`我刚在 IQ MAX8 的30题思维测试中拿到 ${s}/100 分（答对 ${r}/30 题，等级“${k}”）。你能拿几分？👉 iqmax8.com`,'r.copy':'复制邀请','r.copied':'已复制','r.copyfail':'请选中并复制上面的文字','r.again':'再测一次（新题）','r.rev':'逐题回顾','r.item':(i,ty,lv,a,b)=>`第 ${i} 题 · ${ty} · ${lv} – 你选 ${a}，答案 ${b}`,'r.blank':'（未答）',loc:'zh-CN'}
 };
@@ -691,59 +707,224 @@ $('#lessons').addEventListener('click',e=>{const b=e.target.closest('button');if
 
 /* ===== THI ===== */
 const PLAN={MX:[3,6,3],NS:[2,3,2],SR:[1,3,1],OD:[1,1,1],CT:[1,1,1]};
-let TS=null,tick=null,LAST=null,tState='intro';
+let TS=null,tick=null,LAST=null,tState='intro',QK=!!(window.PAGE&&PAGE.quick);
+const QPLAN={MX:[1,1,1],NS:[1,1,1],SR:[0,1,0],OD:[1,0,0],CT:[0,1,1]};
 const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
 function testIntro(){
-  clearInterval(tick);tState='intro';
-  $('#tstage').innerHTML=`<h2>${t('t.h')}</h2><div class="hud">${t('t.chips').map((c,i)=>`<span class="chip${i===4?' hot':''}">${c}</span>`).join('')}</div>
-  <p>${t('t.p1')}</p><p class="mut small">${t('t.p2')}</p>
-  <button class="btn" id="tstart">${t('t.start')}</button>${st.best.test?` <span class="mut">${t('t.best',st.best.test)}</span>`:''}`;
-  $('#tstart').onclick=startTest;
+  clearInterval(tick);tState='intro';const k=QK?'q':'t';
+  $('#tstage').innerHTML=`<h2>${t(k+'.h')}</h2><div class="hud">${t(k+'.chips').map((c,i)=>`<span class="chip${i===4?' hot':''}">${c}</span>`).join('')}</div>
+  <p>${t(k+'.p1')}</p><p class="mut small">${t(k+'.p2')}</p>
+  <button class="btn" id="tstart">${t(k+'.start')}</button> <button class="btn2" id="tswap">${t(QK?'q.full':'q.try')}</button>${!QK&&st.best.test?` <span class="mut">${t('t.best',st.best.test)}</span>`:''}`;
+  $('#tstart').onclick=startTest;$('#tswap').onclick=()=>{QK=!QK;testIntro()};
 }
 function startTest(){
-  const slots=[[],[],[]];for(const x in PLAN)PLAN[x].forEach((c,l)=>{for(let i=0;i<c;i++)slots[l].push(x)});
-  TS={qs:slots.flatMap((a,l)=>shuf(a).map(x=>genQ(x,l+1))),ans:Array(30).fill(null),i:0,start:Date.now()};tState='run';trk('test_start');
-  tick=setInterval(()=>{const left=1200-Math.floor((Date.now()-TS.start)/1000),el=$('#ttime');if(el){el.textContent=fmt(Math.max(0,left));el.classList.toggle('low',left<=60)}if(left<=0)finish()},1000);
+  const P=QK?QPLAN:PLAN,slots=[[],[],[]];for(const x in P)P[x].forEach((c,l)=>{for(let i=0;i<c;i++)slots[l].push(x)});
+  const qs=slots.flatMap((a,l)=>shuf(a).map(x=>genQ(x,l+1)));
+  TS={qs,ans:Array(qs.length).fill(null),i:0,start:Date.now(),n:qs.length,dur:QK?300:1200,quick:QK};tState='run';trk(QK?'quick_start':'test_start');
+  tick=setInterval(()=>{const left=TS.dur-Math.floor((Date.now()-TS.start)/1000),el=$('#ttime');if(el){el.textContent=fmt(Math.max(0,left));el.classList.toggle('low',left<=60)}if(left<=0)finish()},1000);
   showQ();
 }
 function showQ(conf){
-  const q=TS.qs[TS.i],left=1200-Math.floor((Date.now()-TS.start)/1000),done=TS.ans.filter(a=>a!==null).length;
-  $('#tstage').innerHTML=`<div class="tbar"><div><b>${t('qn',TS.i+1,30)}</b> <span class="mut">· ${T().TN[q.ty]} · ${T().LV[q.lv]}</span></div><div class="timer" id="ttime">${fmt(Math.max(0,left))}</div></div>
+  const q=TS.qs[TS.i],N=TS.n,left=TS.dur-Math.floor((Date.now()-TS.start)/1000),done=TS.ans.filter(a=>a!==null).length;
+  $('#tstage').innerHTML=`<div class="tbar"><div><b>${t('qn',TS.i+1,N)}</b> <span class="mut">· ${T().TN[q.ty]} · ${T().LV[q.lv]}</span></div><div class="timer" id="ttime">${fmt(Math.max(0,left))}</div></div>
   <div id="tq"></div>
-  <div class="navq"><button class="btn2" id="prev" ${TS.i?'':'disabled'}>${t('prev')}</button><button class="btn2" id="next">${TS.i<29?t('next'):t('review')}</button><button class="btn" id="sub">${t('submit',done)}</button></div>
-  ${conf?`<div class="confirm"><b>${t('c.h')}</b> ${t('c.p',30-done)}<div class="navq"><button class="btn" id="yes">${t('yes')}</button><button class="btn2" id="no">${t('no')}</button></div></div>`:''}
+  <div class="navq"><button class="btn2" id="prev" ${TS.i?'':'disabled'}>${t('prev')}</button><button class="btn2" id="next">${TS.i<N-1?t('next'):t('review')}</button><button class="btn" id="sub">${t('submit',done)}</button></div>
+  ${conf?`<div class="confirm"><b>${t('c.h')}</b> ${t('c.p',N-done)}<div class="navq"><button class="btn" id="yes">${t('yes')}</button><button class="btn2" id="no">${t('no')}</button></div></div>`:''}
   <div class="grid30">${TS.ans.map((a,i)=>`<button data-j="${i}" class="${a!==null?'done':''}${i===TS.i?' cur':''}" aria-label="${t('qa',i+1)}">${i+1}</button>`).join('')}</div>`;
-  render($('#tq'),q,{feedback:false,sel:TS.ans[TS.i],onPick:i=>{TS.ans[TS.i]=i;setTimeout(()=>{if(TS&&TS.i<29)TS.i++;if(TS)showQ()},250)}});
+  render($('#tq'),q,{feedback:false,sel:TS.ans[TS.i],onPick:i=>{TS.ans[TS.i]=i;setTimeout(()=>{if(TS&&TS.i<TS.n-1)TS.i++;if(TS)showQ()},250)}});
   if(innerWidth<=640){const r=$('#tstage').getBoundingClientRect();if(r.top<56||r.top>innerHeight*0.25)$('#tstage').scrollIntoView({block:'start'})}
   $('#prev').onclick=()=>{TS.i--;showQ()};
-  $('#next').onclick=()=>{if(TS.i<29)TS.i++;showQ()};
-  $('#sub').onclick=()=>{done===30?finish():showQ(true)};
+  $('#next').onclick=()=>{if(TS.i<N-1)TS.i++;showQ()};
+  $('#sub').onclick=()=>{done===N?finish():showQ(true)};
   if(conf){$('#yes').onclick=finish;$('#no').onclick=()=>showQ()}
   $('#tstage').querySelectorAll('.grid30 button').forEach(b=>b.onclick=()=>{TS.i=+b.dataset.j;showQ()});
 }
 function finish(){
   if(!TS)return;clearInterval(tick);
-  const used=Math.min(1200,Math.floor((Date.now()-TS.start)/1000));
+  const used=Math.min(TS.dur,Math.floor((Date.now()-TS.start)/1000));
   let right=0,w=0,wmax=0;const by={};
   TS.qs.forEach((q,i)=>{const ok=TS.ans[i]===q.ans;by[q.ty]=by[q.ty]||[0,0];by[q.ty][1]++;wmax+=q.lv;if(ok){right++;w+=q.lv;by[q.ty][0]++}});
-  const score=Math.round(w/wmax*100),rk=score>=85?0:score>=70?1:score>=50?2:3,rec=score>st.best.test;
+  const score=Math.round(w/wmax*100),rk=score>=85?0:score>=70?1:score>=50?2:3,quick=!!TS.quick,rec=!quick&&score>st.best.test;
   if(rec){st.best.test=score;save();drawStats()}
-  LAST={qs:TS.qs,ans:TS.ans,score,right,used,by,rk,rec,at:Date.now(),id:certId()};trk('test_finish',score);TS=null;tState='result';
+  LAST={qs:TS.qs,ans:TS.ans,score,right,used,by,rk,rec,quick,at:Date.now(),id:certId()};trk(quick?'quick_finish':'test_finish',score);TS=null;tState='result';
   showResult();window.scrollTo({top:0});
 }
 function showResult(){
-  const R=LAST,rank=t('RK')[R.rk],share=t('r.text',R.score,R.right,rank);
-  $('#tstage').innerHTML=`<div class="score"><div class="scorebox"><span>${t('r.score')}</span><div class="n">${R.score}</div><p style="margin:.2em 0 0;font-size:20px"><b>${rank}</b>${R.rec?' · '+t('rec'):''}</p><p style="margin:.6em 0 0">${t('r.line',R.right,fmt(R.used))}</p><p class="small" style="margin:.6em 0 0">${t('r.note')}</p></div>
+  const R=LAST,rank=t('RK')[R.rk],share=R.quick?t('q.text',R.score,R.right):t('r.text',R.score,R.right,rank);
+  $('#tstage').innerHTML=`<div class="score"><div class="scorebox"><span>${t('r.score')}</span><div class="n">${R.score}</div><p style="margin:.2em 0 0;font-size:20px"><b>${rank}</b>${R.rec?' · '+t('rec'):''}</p><p style="margin:.6em 0 0">${R.quick?t('q.line',R.right,fmt(R.used)):t('r.line',R.right,fmt(R.used))}</p><p class="small" style="margin:.6em 0 0">${t(R.quick?'q.note':'r.note')}</p></div>
   <div><h3>${t('r.skills')}</h3><div class="bars">${TYPES.map(x=>{const [a,b]=R.by[x],p=Math.round(a/b*100);return `<div class="bar"><span>${T().TN[x]}</span><div class="t"><i style="width:${p}%"></i></div><b>${a}/${b}</b></div>`}).join('')}</div>
-  <h3 style="margin-top:20px">${t('r.share')}</h3><p class="small" id="sh" style="background:var(--alt);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 8px"></p><button class="btn" id="cp">${t('r.copy')}</button> <button class="btn2" id="again">${t('r.again')}</button> <button class="btn" id="certb">${t('cert.btn')}</button><p class="thx small">${t('sup.after')} <a href="#support">${t('sup.afterL')}</a></p><div id="rsub"></div></div></div>
+  <h3 style="margin-top:20px">${t('r.share')}</h3><p class="small" id="sh" style="background:var(--alt);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 8px"></p><button class="btn" id="cp">${t('r.copy')}</button> <button class="btn2" id="again">${t('r.again')}</button> ${R.quick?`<button class="btn" id="qfull">${t('q.full')}</button>`:`<button class="btn" id="certb">${t('cert.btn')}</button>`}<p class="thx small">${t('sup.after')} <a href="#support">${t('sup.afterL')}</a></p><div id="rsub"></div></div></div>
   <div id="cert"></div><h3 style="margin-top:28px">${t('r.rev')}</h3><div id="rv"></div>`;
-  $('#certb').onclick=()=>{openCert();trk('cert_open');$('#cert').scrollIntoView({behavior:'smooth',block:'start'})};
+  if(R.quick)$('#qfull').onclick=()=>{QK=false;testIntro();$('#tstage').scrollIntoView({block:'start'})};else $('#certb').onclick=()=>{openCert();trk('cert_open');$('#cert').scrollIntoView({behavior:'smooth',block:'start'})};
   $('#sh').textContent=share;
   $('#cp').onclick=async()=>{trk('share_copy');try{await navigator.clipboard.writeText(share);$('#cp').textContent=t('r.copied')}catch(e){$('#cp').textContent=t('r.copyfail')}};
-  $('#again').onclick=testIntro;drawRankSubmit();
+  $('#again').onclick=testIntro;if(!R.quick)drawRankSubmit();
   $('#rv').innerHTML=R.qs.map((q,i)=>{const a=R.ans[i],ok=a===q.ans;return `<details class="rev"><summary><span class="${ok?'okc':'badc'}">${ok?'✓':'✗'}</span> ${t('r.item',i+1,T().TN[q.ty],T().LV[q.lv],a===null?t('r.blank'):AL[a],AL[q.ans])}</summary><div data-k="${i}" style="margin-top:10px"></div></details>`}).join('');
   $('#rv').querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{const box=d.querySelector('[data-k]');if(d.open&&!box.dataset.r){box.dataset.r=1;const k=+box.dataset.k,q=R.qs[k],a=R.ans[k];render(box,q);
     if(a!==null)box.querySelectorAll('.opt')[a].click();else{box.querySelectorAll('.opt')[q.ans].classList.add('right');const fb=box.querySelector('.fb');fb.classList.add('show');fb.innerHTML=`<b class="badc">✗ ${t('blank',AL[q.ans])}</b><p style="margin:.4em 0 0">${expl(q)}</p>`;box.querySelectorAll('.opt').forEach(o=>o.disabled=true)}}}));
+}
+
+/* ===== EQ: bộ câu hỏi tự đánh giá do IQ MAX8 tự soạn (không sao chép bài test có bản quyền) ===== */
+const EQD={
+vi:{h:'Bài test EQ tự đánh giá 25 câu',chips:['25 câu','5 phút','5 kỹ năng','Tự đánh giá','Miễn phí'],
+p1:'Đọc từng câu và chọn mức đúng với bạn trong cuộc sống hằng ngày. Không có câu trả lời đúng hay sai. Hãy chọn theo cách bạn thường làm, không phải cách bạn muốn làm.',
+p2:'Đây là bảng tự đánh giá để hiểu mình hơn, do IQ MAX8 soạn. Nó chưa được chuẩn hóa khoa học, không phải công cụ chẩn đoán tâm lý và không dùng cho tuyển dụng. Kết quả chỉ lưu trên máy bạn.',
+start:'Bắt đầu',back:'Câu trước',qn:(i,n)=>`Câu ${i}/${n}`,
+L:['Hoàn toàn không đúng','Ít đúng','Lúc đúng lúc không','Khá đúng','Rất đúng'],
+D:{TU:'Hiểu cảm xúc bản thân',KS:'Kiểm soát cảm xúc',DL:'Tự tạo động lực',TC:'Thấu hiểu người khác',XH:'Kỹ năng quan hệ'},
+lv:['Rất tốt','Khá','Đang phát triển','Nên luyện thêm'],
+score:'Điểm EQ tự đánh giá',again:'Làm lại',iq:'Làm bài test IQ',focus:'Gợi ý luyện tập cho bạn',
+note:'Điểm thang 100, tính từ chính câu trả lời của bạn. Kết quả phản ánh cách bạn tự nhìn mình lúc này, có thể thay đổi theo thời gian và hoàn cảnh.',
+help:'Nếu bạn đang thấy buồn hoặc căng thẳng kéo dài, hãy nói chuyện với người thân tin cậy hoặc chuyên gia tâm lý.',
+text:(s)=>`Mình vừa làm bài test EQ tự đánh giá 25 câu của IQ MAX8, được ${s}/100. Bạn thử xem? 👉 iqmax8.com/test-eq/`,copy:'Sao chép để chia sẻ',copied:'Đã chép!',
+tip:{TU:'Mỗi tối dành 1 phút gọi tên 2–3 cảm xúc mạnh nhất trong ngày và điều gì gây ra chúng.',
+KS:'Khi bực, đếm chậm đến 10 hoặc hít thở sâu 3 lần trước khi trả lời. Với tin nhắn, đợi 15 phút rồi mới gửi.',
+DL:'Chia việc lớn thành bước nhỏ làm được trong 25 phút, và ghi lại mỗi bước đã xong.',
+TC:'Trong cuộc trò chuyện tới, hỏi thêm một câu "Rồi bạn thấy sao?" trước khi đưa lời khuyên.',
+XH:'Tuần này, nói lời cảm ơn cụ thể với 3 người: cảm ơn vì việc gì và việc đó giúp bạn thế nào.'},
+q:[['TU','Tôi thường gọi được tên cảm xúc mình đang có (vui, lo, bực, buồn…).',0],
+['TU','Tôi nhận ra khi tâm trạng của mình đang ảnh hưởng tới cách mình làm việc.',0],
+['TU','Nhiều khi tôi bực bội mà không hiểu vì sao.',1],
+['TU','Tôi biết rõ điểm mạnh và điểm yếu của mình.',0],
+['TU','Tôi biết những tình huống nào dễ làm mình mất bình tĩnh.',0],
+['KS','Khi tức giận, tôi đợi bình tĩnh lại rồi mới nói hoặc nhắn tin.',0],
+['KS','Tôi hay nói những câu mà sau đó phải hối hận.',1],
+['KS','Khi bị áp lực, tôi vẫn cư xử lịch sự với mọi người.',0],
+['KS','Tôi có cách riêng để lấy lại bình tĩnh (đi bộ, hít thở, nghe nhạc…).',0],
+['KS','Một chuyện nhỏ không như ý có thể làm hỏng cả ngày của tôi.',1],
+['DL','Tôi vẫn tiếp tục cố gắng khi việc khó hơn mình nghĩ.',0],
+['DL','Sau một lần thất bại, tôi tìm xem mình học được gì.',0],
+['DL','Tôi dễ bỏ cuộc nếu không thấy kết quả ngay.',1],
+['DL','Tôi tự đặt mục tiêu cho mình mà không cần ai nhắc.',0],
+['DL','Tôi giữ được tinh thần tích cực khi mọi việc chưa suôn sẻ.',0],
+['TC','Tôi thường nhận ra người khác đang buồn hay lo dù họ không nói.',0],
+['TC','Khi bạn bè kể chuyện, tôi lắng nghe hết rồi mới góp ý.',0],
+['TC','Tôi khó hiểu vì sao người khác lại phản ứng mạnh như vậy.',1],
+['TC','Tôi thử đặt mình vào vị trí người khác trước khi phán xét.',0],
+['TC','Tôi để ý giọng nói và nét mặt, không chỉ lời nói.',0],
+['XH','Tôi có thể nói điều mình không đồng ý mà không làm không khí căng thẳng.',0],
+['XH','Khi nhóm có mâu thuẫn, tôi giúp mọi người tìm điểm chung.',0],
+['XH','Tôi thấy khó bắt chuyện với người mới gặp.',1],
+['XH','Tôi dễ dàng nói lời cảm ơn và lời xin lỗi.',0],
+['XH','Người khác thường tìm đến tôi khi cần lời khuyên hoặc hỗ trợ.',0]]},
+en:{h:'25-question EQ self-assessment',chips:['25 questions','5 minutes','5 skills','Self-assessment','Free'],
+p1:'Read each statement and choose how true it is of you in everyday life. There are no right or wrong answers. Answer for what you usually do, not what you wish you did.',
+p2:'This is a self-reflection questionnaire written by IQ MAX8. It is not scientifically standardized, not a psychological diagnostic tool and not for hiring. Your answers stay on your device.',
+start:'Start',back:'Previous',qn:(i,n)=>`Question ${i}/${n}`,
+L:['Not true at all','Rarely true','Sometimes true','Often true','Very true'],
+D:{TU:'Self-awareness',KS:'Self-control',DL:'Self-motivation',TC:'Empathy',XH:'Social skills'},
+lv:['Very good','Good','Developing','Worth practising'],
+score:'Self-assessed EQ score',again:'Retake',iq:'Take the IQ test',focus:'Practice ideas for you',
+note:'Scores are out of 100 and come only from your own answers. They reflect how you see yourself right now and can change with time and circumstances.',
+help:'If you have felt low or stressed for a long time, talk to someone you trust or a mental health professional.',
+text:(s)=>`I just took the IQ MAX8 25-question EQ self-assessment and scored ${s}/100. Want to try? 👉 iqmax8.com/test-eq/`,copy:'Copy to share',copied:'Copied!',
+tip:{TU:'Each evening, spend one minute naming the 2–3 strongest feelings of your day and what caused them.',
+KS:'When annoyed, count slowly to 10 or take 3 deep breaths before replying. For messages, wait 15 minutes before sending.',
+DL:'Break a big task into steps you can finish in 25 minutes, and note each step you complete.',
+TC:'In your next conversation, ask one more "How did that feel?" before giving advice.',
+XH:'This week, thank 3 people specifically: what for, and how it helped you.'},
+q:[['TU','I can usually name the emotion I am feeling (happy, worried, annoyed, sad…).',0],
+['TU','I notice when my mood is affecting how I work.',0],
+['TU','I often feel upset without knowing why.',1],
+['TU','I know my strengths and weaknesses well.',0],
+['TU','I know which situations tend to make me lose my calm.',0],
+['KS','When I am angry, I wait until I calm down before I speak or send a message.',0],
+['KS','I often say things I later regret.',1],
+['KS','Under pressure, I still treat people politely.',0],
+['KS','I have my own ways to calm down (walking, breathing, music…).',0],
+['KS','A small setback can ruin my whole day.',1],
+['DL','I keep going when a task is harder than I expected.',0],
+['DL','After a failure, I look for what I can learn from it.',0],
+['DL','I give up easily if I do not see results right away.',1],
+['DL','I set my own goals without anyone reminding me.',0],
+['DL','I stay positive when things are not going smoothly.',0],
+['TC','I often notice when someone is sad or worried even if they do not say so.',0],
+['TC','When friends share a problem, I listen fully before giving advice.',0],
+['TC','I find it hard to understand why others react so strongly.',1],
+['TC','I try to put myself in others’ shoes before judging.',0],
+['TC','I pay attention to tone of voice and facial expressions, not only words.',0],
+['XH','I can disagree without making things tense.',0],
+['XH','When a group has a conflict, I help people find common ground.',0],
+['XH','I find it hard to start a conversation with people I have just met.',1],
+['XH','I find it easy to say thank you and sorry.',0],
+['XH','People often come to me for advice or support.',0]]},
+zh:{h:'25题情商自评',chips:['25题','5分钟','5项能力','自我评估','免费'],
+p1:'阅读每一句话，选择它在日常生活中符合你的程度。答案没有对错。请按你平时的做法作答，而不是你希望的做法。',
+p2:'这是 IQ MAX8 编写的自我反思问卷，未经科学标准化，不是心理诊断工具，也不用于招聘。你的答案只保存在你的设备上。',
+start:'开始',back:'上一题',qn:(i,n)=>`第 ${i}/${n} 题`,
+L:['完全不符合','较少符合','有时符合','比较符合','非常符合'],
+D:{TU:'认识自己的情绪',KS:'管理情绪',DL:'自我激励',TC:'理解他人',XH:'人际技巧'},
+lv:['很好','良好','发展中','值得多练习'],
+score:'情商自评得分',again:'重新测试',iq:'做智商测试',focus:'给你的练习建议',
+note:'满分100，完全根据你自己的回答计算。结果反映你此刻如何看待自己，会随时间和环境而变化。',
+help:'如果你长期感到低落或压力很大，请和信任的人或心理专业人士聊聊。',
+text:(s)=>`我刚做了 IQ MAX8 的25题情商自评，得分 ${s}/100。你也试试？👉 iqmax8.com/test-eq/`,copy:'复制分享',copied:'已复制！',
+tip:{TU:'每天晚上花一分钟，说出当天最强烈的2–3种情绪以及它们的起因。',
+KS:'烦躁时，先慢慢数到10或深呼吸3次再回应。发消息前先等15分钟。',
+DL:'把大任务拆成25分钟能完成的小步骤，并记下每个完成的步骤。',
+TC:'下一次聊天时，在给建议之前多问一句“那你感觉怎么样？”。',
+XH:'这周具体地感谢3个人：谢什么，以及这件事如何帮到了你。'},
+q:[['TU','我通常能说出自己此刻的情绪（开心、担心、烦躁、难过……）。',0],
+['TU','我能察觉到心情正在影响我做事的方式。',0],
+['TU','我常常心烦，却不知道为什么。',1],
+['TU','我清楚自己的长处和短处。',0],
+['TU','我知道哪些情况容易让我失去冷静。',0],
+['KS','生气时，我会等冷静下来再说话或发消息。',0],
+['KS','我常说出事后后悔的话。',1],
+['KS','在压力下，我仍能礼貌待人。',0],
+['KS','我有自己恢复平静的方法（散步、深呼吸、听音乐……）。',0],
+['KS','一件不如意的小事就能毁了我一整天。',1],
+['DL','事情比预想难时，我仍会坚持。',0],
+['DL','失败后，我会找找能从中学到什么。',0],
+['DL','如果看不到立刻的成果，我很容易放弃。',1],
+['DL','不用别人提醒，我会给自己定目标。',0],
+['DL','事情不顺时，我能保持积极。',0],
+['TC','即使别人不说，我也常能察觉他们难过或担心。',0],
+['TC','朋友倾诉时，我会听完再给建议。',0],
+['TC','我很难理解别人为什么反应那么大。',1],
+['TC','评判之前，我会试着设身处地为别人着想。',0],
+['TC','我会留意语气和表情，而不只是话语。',0],
+['XH','我能表达不同意见而不让气氛紧张。',0],
+['XH','团队有矛盾时，我会帮大家找共同点。',0],
+['XH','我觉得和刚认识的人搭话很难。',1],
+['XH','我能自然地说谢谢和对不起。',0],
+['XH','别人常在需要建议或支持时来找我。',0]]}};
+const EQK=['TU','KS','DL','TC','XH'];
+let EQS=null;
+const EE=()=>EQD[lang]||EQD.vi;
+function eqIntro(){
+  const E=EE();EQS=null;
+  $('#eqstage').innerHTML=`<h2>${E.h}</h2><div class="hud">${E.chips.map((c,i)=>`<span class="chip${i===4?' hot':''}">${c}</span>`).join('')}</div>
+  <p>${E.p1}</p><p class="mut small">${E.p2}</p><button class="btn" id="eqgo">${E.start}</button>`;
+  $('#eqgo').onclick=()=>{EQS={a:Array(25).fill(null),i:0};trk('eq_start');eqQ()};
+}
+function eqQ(){
+  const E=EE(),i=EQS.i,q=E.q[i];
+  $('#eqstage').innerHTML=`<div class="tbar"><div><b>${E.qn(i+1,25)}</b> <span class="mut">· ${E.D[q[0]]}</span></div></div>
+  <div class="eqbar"><i style="width:${Math.round(i/25*100)}%"></i></div>
+  <p class="eqq">${q[1]}</p><div class="eqopts">${E.L.map((l,k)=>`<button class="eqo${EQS.a[i]===k?' on':''}" data-k="${k}"><b>${k+1}</b> ${l}</button>`).join('')}</div>
+  <div class="navq"><button class="btn2" id="eqb" ${i?'':'disabled'}>${E.back}</button></div>`;
+  $('#eqstage').querySelectorAll('.eqo').forEach(b=>b.onclick=()=>{EQS.a[i]=+b.dataset.k;b.classList.add('on');setTimeout(()=>{if(!EQS)return;if(EQS.i<24){EQS.i++;eqQ()}else eqDone()},200)});
+  $('#eqb').onclick=()=>{EQS.i--;eqQ()};
+  if(innerWidth<=640){const r=$('#eqstage').getBoundingClientRect();if(r.top<56||r.top>innerHeight*0.25)$('#eqstage').scrollIntoView({block:'start'})}
+}
+function eqDone(){
+  const E=EE(),by={};EQK.forEach(k=>by[k]=0);
+  E.q.forEach((q,i)=>{const v=EQS.a[i]??2;by[q[0]]+=q[2]?4-v:v});
+  const sc={};EQK.forEach(k=>sc[k]=Math.round(by[k]/20*100));
+  const tot=Math.round(EQK.reduce((s,k)=>s+sc[k],0)/5),lv=tot>=80?0:tot>=60?1:tot>=40?2:3;
+  try{localStorage.setItem('iqmax8.eq',JSON.stringify({tot,sc,at:Date.now()}))}catch(e){}
+  trk('eq_finish',tot);EQS=null;
+  const low=[...EQK].sort((a,b)=>sc[a]-sc[b]).slice(0,2),share=E.text(tot);
+  $('#eqstage').innerHTML=`<div class="score"><div class="scorebox"><span>${E.score}</span><div class="n">${tot}</div><p style="margin:.2em 0 0;font-size:20px"><b>${E.lv[lv]}</b></p><p class="small" style="margin:.6em 0 0">${E.note}</p></div>
+  <div><div class="bars">${EQK.map(k=>`<div class="bar"><span>${E.D[k]}</span><div class="t"><i style="width:${sc[k]}%"></i></div><b>${sc[k]}</b></div>`).join('')}</div>
+  <h3 style="margin-top:20px">${E.focus}</h3><ul>${low.map(k=>`<li><b>${E.D[k]}:</b> ${E.tip[k]}</li>`).join('')}</ul>
+  <p class="small mut">${E.help}</p>
+  <p class="small" id="eqsh" style="background:var(--alt);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 8px"></p>
+  <button class="btn" id="eqcp">${E.copy}</button> <button class="btn2" id="eqag">${E.again}</button> <button class="btn2" id="eqiq">${E.iq}</button></div></div>`;
+  $('#eqsh').textContent=share;
+  $('#eqcp').onclick=async()=>{trk('share_copy');try{await navigator.clipboard.writeText(share);$('#eqcp').textContent=E.copied}catch(e){}};
+  $('#eqag').onclick=eqIntro;$('#eqiq').onclick=()=>{location.href='/test-iq/'};window.scrollTo({top:0});
 }
 
 /* ===== NGÔN NGỮ & ĐIỀU HƯỚNG ===== */
@@ -754,6 +935,7 @@ function applyLang(){
   document.querySelectorAll('.lang button').forEach(b=>{b.classList.toggle('on',b.dataset.l===lang);b.setAttribute('aria-pressed',b.dataset.l===lang)});
   document.title=lang==='vi'?((window.PAGE&&PAGE.title)||'Bài Test IQ Miễn Phí 30 Câu – Xem Điểm Ngay | IQ MAX8'):lang==='en'?'IQ MAX8 – Play, learn, test your thinking':'IQ MAX8 – 玩、学、测思维';
   drawStats();mountDaily($('#daily'));drawSupport();drawRank();
+  if($('#eqgo'))eqIntro();
   if($('#stage').innerHTML)startGame(curGame==='daily'||!gameTimer?curGame:'daily');
   if($('#lesson').innerHTML)showLesson(curL);
   if(tState==='run')showQ();else if(tState==='result'){const o=!!$('#cert .certw');showResult();if(o)openCert()}else if($('#tstage').innerHTML)testIntro();
@@ -986,7 +1168,7 @@ function drawSupport(){
   $('#intl').innerHTML=L.length?L.map(([u,n])=>`<a class="b btn" href="${u}" target="_blank" rel="noopener">${t('sup.via',n)}</a>`).join(''):`<div class="qrbox" style="min-height:0;width:100%"><div class="ph">${t('sup.soon')}</div></div>`;
   $('#prom').innerHTML=t('sup.pr').map(x=>`<li>${x}</li>`).join('');
 }
-const VIEWS=['home','play','learn','test','rank','support'];
+const VIEWS=['home','play','learn','test','rank','support','eq'];
 function route(){
   const dv=(window.PAGE&&PAGE.view)||'home',v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):dv;
   document.querySelectorAll('.seop').forEach(x=>x.hidden=v!==dv);
@@ -997,6 +1179,7 @@ function route(){
   if(v==='learn'&&!$('#lesson').innerHTML)showLesson(curL);
   if(v==='test'&&!$('#tstage').innerHTML)testIntro();
   if(v==='support')drawSupport();
+  if(v==='eq'&&!$('#eqstage').innerHTML)eqIntro();
   if(v==='rank')drawRank();
   window.scrollTo({top:0});
   const TV={play:'play_view',learn:'lesson_view',rank:'rank_view',support:'support_view'};if(TV[v])trk(TV[v]);

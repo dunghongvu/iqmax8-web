@@ -883,7 +883,8 @@ function pid(){let v=null;try{v=localStorage.getItem('iqmax8.pid')}catch(e){}if(
 async function sbRpc(fn,body){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),10000);try{const r=await fetch(SB.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':SB.key,'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||('HTTP '+r.status));return j}finally{clearTimeout(tm)}}
 /* ===== ĐẾM LƯỢT TRUY CẬP – ẩn danh, không cookie, không lưu IP; chỉ chạy trên iqmax8.com ===== */
 const TRK_ON=/(^|\.)iqmax8\.com$/.test(location.hostname);
-function trk(ev,val){if(!TRK_ON)return;try{const body={p_event:ev,p_path:(location.hash||'#home').slice(0,40),p_lang:lang,p_mobile:matchMedia('(max-width:760px)').matches};if(val!=null)body.p_value=val;
+const TRK_SRC=(()=>{let v=null;try{const q=new URLSearchParams(location.search);v=q.get('utm_source')||q.get('source');if(v)sessionStorage.setItem('iqmax8.src',v);else v=sessionStorage.getItem('iqmax8.src')}catch(e){}return v?String(v).slice(0,40):null})();
+function trk(ev,val){if(!TRK_ON)return;try{const body={p_event:ev,p_path:(location.hash||'#home').slice(0,40),p_lang:lang,p_mobile:matchMedia('(max-width:760px)').matches};if(TRK_SRC)body.p_src=TRK_SRC;if(val!=null)body.p_value=val;
   if(ev==='view'){body.p_ref=document.referrer||null;const d=new Date().toISOString().slice(0,10);let last=null;try{last=localStorage.getItem('iqmax8.seen')}catch(e){}body.p_new=last!==d;try{localStorage.setItem('iqmax8.seen',d)}catch(e){}}
   fetch(SB.url+'/rest/v1/rpc/track',{method:'POST',keepalive:true,headers:{'apikey':SB.key,'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(()=>{})}catch(e){}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href*="paypal.com"]');if(a)trk('paypal_click')},true);

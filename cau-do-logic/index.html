@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Câu Đố Logic, Câu Đố Tư Duy Có Đáp Án | IQ MAX8</title>
-<meta name="version" content="1.3">
+<meta name="version" content="1.0">
 <meta name="description" content="Câu đố logic và câu đố tư duy có đáp án, mỗi ngày một câu mới. Giải ngay trên web, xem lời giải, giữ chuỗi ngày. Miễn phí.">
 <link rel="canonical" href="https://iqmax8.com/cau-do-logic/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -28,7 +28,8 @@
 <meta name="claude:search" content="IQ MAX8: trang web luyện tư duy logic bằng tiếng Việt, tiếng Anh và tiếng Trung, có câu đố hằng ngày, trò chơi tốc độ và leo tháp, 5 bài học có lời giải và bài thi 30 câu tính giờ chấm điểm từng kỹ năng. Đề hình và số được sinh tự động mỗi lần. Giao diện cam trắng, logo số 8 trong ô cam, giống các trang test IQ trực tuyến nhưng miễn phí và minh bạch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+SC:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{color-scheme:light dark;--orange:#ff6a00;--soft:light-dark(#ffeedd,#2a1a0e);--soft2:light-dark(#ffe2c7,#3a2412);--on-orange:#2b211b;--os:light-dark(#cc4a00,#ff9a55);--on-os:light-dark(#ffffff,#17100a);--tint:light-dark(#fff4eb,#2a1a0e);--page:light-dark(#fffaf5,#17100a);--bg:light-dark(#ffffff,#1f160f);--alt:light-dark(#fbf5ef,#251a11);--ink:light-dark(#2b211b,#f2e8df);--mut:light-dark(#6e5e52,#c4b3a5);--line:light-dark(#efe3d8,#3a2a1e);--focus:light-dark(#2b211b,#f2e8df);--ok:light-dark(#0e7a52,#3dd68c);--bad:light-dark(#c62828,#ff7a7a);--foot:light-dark(#3a2c23,#1f160f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -747,6 +748,7 @@ function showResult(){
 
 /* ===== NGÔN NGỮ & ĐIỀU HƯỚNG ===== */
 function applyLang(){
+  if(lang==='zh'&&!document.getElementById('fzh')){const l=document.createElement('link');l.id='fzh';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;800&display=swap';document.head.appendChild(l)}
   document.documentElement.lang=lang==='zh'?'zh-CN':lang;
   document.querySelectorAll('[data-t]').forEach(el=>{if(el.closest('#lessons'))return;const v=t(el.dataset.t);if(typeof v==='string')el.textContent=v});
   document.querySelectorAll('.lang button').forEach(b=>{b.classList.toggle('on',b.dataset.l===lang);b.setAttribute('aria-pressed',b.dataset.l===lang)});

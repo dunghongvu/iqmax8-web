@@ -1,6 +1,6 @@
 /* IQ MAX8 service worker – cho phép mở app và chơi khi mất mạng.
    Không lưu dữ liệu từ máy chủ (bảng xếp hạng, đếm truy cập) hay mã QR. */
-const VER = 'iqmax8-v1.2';
+const VER = 'iqmax8-v1.3';
 const SHELL = ['/', '/index.html', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VER).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bài Test IQ Miễn Phí 30 Câu – Xem Điểm Ngay | IQ MAX8</title>
-<meta name="version" content="1.5">
+<meta name="version" content="1.6">
 <meta name="description" content="Làm bài test IQ miễn phí 30 câu, xem điểm ngay, không cần đăng ký. Câu đố tư duy mỗi ngày và 5 dạng tư duy logic có lời giải.">
 <link rel="canonical" href="https://iqmax8.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -99,7 +99,7 @@ nav a.on{background:var(--os);color:var(--on-os)}
 <div class="facts"><div><b>30</b><span data-t="f.q">câu mỗi bài thi</span></div><div><b>5</b><span data-t="f.t">dạng tư duy</span></div><div><b>0đ</b><span data-t="f.free">để thi và xem điểm</span></div></div>
 <div id="install"></div>
 </div>
-<div class="panel" id="daily"></div>
+<div class="pwrap"><img class="maxi-hero" src="/img/maxi8-280.webp" srcset="/img/maxi8-280.webp 280w, /img/maxi8-560.webp 560w" sizes="176px" width="280" height="210" alt="Maxi, chú cáo linh vật của IQ MAX8, ngồi cạnh số 8 vô cực" decoding="async"><div class="panel" id="daily"></div></div>
 </div></div>
 
 <style>
@@ -227,6 +227,15 @@ nav a.on{background:var(--os);color:var(--on-os)}
 </section>
 
 <style>
+.pwrap{position:relative;margin-top:104px}
+.maxi-hero{position:absolute;right:14px;top:-122px;width:176px;height:auto;z-index:2;filter:drop-shadow(0 10px 14px #b4500026);animation:bob 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.maxi{display:flex;gap:12px;align-items:flex-end;margin:0 0 14px}.maxi img{width:58px;height:auto;flex:none;filter:drop-shadow(0 4px 6px #b4500022)}
+.maxi p{position:relative;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:10px 14px;margin:0;font-weight:600;font-size:15.5px;line-height:1.4;max-width:36em}
+.maxi.big img{width:84px}
+.fmaxi{display:flex;align-items:center;gap:10px;margin-bottom:8px}.fmaxi img{width:44px;height:auto}
+@media (max-width:640px){.pwrap{margin-top:86px}.maxi-hero{width:136px;top:-98px;right:8px}.maxi img{width:48px}.maxi.big img{width:64px}.maxi p{font-size:14.5px}}
+@media (prefers-reduced-motion:reduce){.maxi-hero{animation:none}}
 .chal{background:linear-gradient(90deg,#ff6a00,#ff8a3d);color:#fff}.chal .wrap{display:flex;align-items:center;gap:14px;padding:12px 20px;flex-wrap:wrap}.chal p{margin:0;flex:1 1 260px;font-size:17px}.chal .btn{background:#fff;color:#cc4a00}.chx{background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}
 .shb{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.shb a.btn2{text-decoration:none;display:inline-flex;align-items:center}.shtxt{background:var(--alt);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 8px;word-break:break-word}
 .vs{background:var(--soft);border:1.5px solid var(--os);border-radius:14px;padding:10px 14px;font-weight:600;margin:12px 0 0}
@@ -380,7 +389,7 @@ footer p{margin:.3em 0;max-width:62em}
   .grid30{gap:4px;margin-top:10px}.grid30 button{min-height:32px;font-size:12px}
 }
 </style>
-<footer><div class="wrap">
+<footer><div class="wrap"><div class="fmaxi"><img src="/img/maxi-240.webp" width="172" height="240" alt="" loading="lazy" decoding="async"><span class="small" data-mx="f"></span></div>
 <p><b data-t="foot1">IQ MAX8 – sản phẩm của Hồng Vũ AI Media Group.</b></p>
 <p data-t="foot2">Bài thi dùng để luyện tập và giải trí, không phải công cụ chẩn đoán tâm lý hay y khoa, không dùng cho tuyển dụng. "Điểm tư duy" là thang thử nghiệm, chưa quy đổi ra điểm IQ vì chưa đủ dữ liệu chuẩn hóa. Dành cho người từ 13 tuổi. Web đếm lượt truy cập ẩn danh: không dùng cookie, không lưu địa chỉ IP hay danh tính.</p>
 <p><a href="#support" style="color:#ffc795" data-t="foot3">Ủng hộ nhóm phát triển IQ MAX8 →</a></p>
@@ -731,7 +740,7 @@ const QPLAN={MX:[1,1,1],NS:[1,1,1],SR:[0,1,0],OD:[1,0,0],CT:[0,1,1]};
 const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
 function testIntro(){
   clearInterval(tick);tState='intro';const k=QK?'q':'t';
-  $('#tstage').innerHTML=`<h2>${t(k+'.h')}</h2><div class="hud">${t(k+'.chips').map((c,i)=>`<span class="chip${i===4?' hot':''}">${c}</span>`).join('')}</div>
+  $('#tstage').innerHTML=`${maxi(QK?MX().q:MX().t)}<h2>${t(k+'.h')}</h2><div class="hud">${t(k+'.chips').map((c,i)=>`<span class="chip${i===4?' hot':''}">${c}</span>`).join('')}</div>
   <p>${t(k+'.p1')}</p><p class="mut small">${t(k+'.p2')}</p>
   <button class="btn" id="tstart">${t(k+'.start')}</button> <button class="btn2" id="tswap">${t(QK?'q.full':'q.try')}</button>${!QK&&st.best.test?` <span class="mut">${t('t.best',st.best.test)}</span>`:''}`;
   $('#tstart').onclick=startTest;$('#tswap').onclick=()=>{QK=!QK;testIntro()};
@@ -770,7 +779,7 @@ function finish(){
 }
 function showResult(){
   const R=LAST,rank=t('RK')[R.rk],share=R.quick?t('q.text',R.score,R.right):t('r.text',R.score,R.right,rank);
-  $('#tstage').innerHTML=`<div class="score"><div class="scorebox"><span>${t('r.score')}</span><div class="n">${R.score}</div><p style="margin:.2em 0 0;font-size:20px"><b>${rank}</b>${R.rec?' · '+t('rec'):''}</p><p style="margin:.6em 0 0">${R.quick?t('q.line',R.right,fmt(R.used)):t('r.line',R.right,fmt(R.used))}</p><p class="small" style="margin:.6em 0 0">${t(R.quick?'q.note':'r.note')}</p></div>
+  $('#tstage').innerHTML=`${maxi(MX().r[R.rk],1)}<div class="score"><div class="scorebox"><span>${t('r.score')}</span><div class="n">${R.score}</div><p style="margin:.2em 0 0;font-size:20px"><b>${rank}</b>${R.rec?' · '+t('rec'):''}</p><p style="margin:.6em 0 0">${R.quick?t('q.line',R.right,fmt(R.used)):t('r.line',R.right,fmt(R.used))}</p><p class="small" style="margin:.6em 0 0">${t(R.quick?'q.note':'r.note')}</p></div>
   <div><h3>${t('r.skills')}</h3><div class="bars">${TYPES.map(x=>{const [a,b]=R.by[x],p=Math.round(a/b*100);return `<div class="bar"><span>${T().TN[x]}</span><div class="t"><i style="width:${p}%"></i></div><b>${a}/${b}</b></div>`}).join('')}</div>
   ${vsLine(R.quick?'quick':'iq',R.score)}<h3 style="margin-top:20px">${t('r.share')}</h3><div id="shbar"></div><div class="shb" style="margin-top:10px"><button class="btn2" id="again">${t('r.again')}</button>${R.quick?` <button class="btn2" id="qimg">🖼 ${V().img}</button>`:''} ${R.quick?`<button class="btn" id="qfull">${t('q.full')}</button>`:`<button class="btn" id="certb">${t('cert.btn')}</button>`}</div><p class="thx small">${t('sup.after')} <a href="#support">${t('sup.afterL')}</a></p><div id="rsub"></div></div></div>
   <div id="cert"></div><h3 style="margin-top:28px">${t('r.rev')}</h3><div id="rv"></div>`;
@@ -913,7 +922,7 @@ let EQS=null;
 const EE=()=>EQD[lang]||EQD.vi;
 function eqIntro(){
   const E=EE();EQS=null;
-  $('#eqstage').innerHTML=`<h2>${E.h}</h2><div class="hud">${E.chips.map((c,i)=>`<span class="chip${i===4?' hot':''}">${c}</span>`).join('')}</div>
+  $('#eqstage').innerHTML=`${maxi(MX().eq)}<h2>${E.h}</h2><div class="hud">${E.chips.map((c,i)=>`<span class="chip${i===4?' hot':''}">${c}</span>`).join('')}</div>
   <p>${E.p1}</p><p class="mut small">${E.p2}</p><button class="btn" id="eqgo">${E.start}</button>`;
   $('#eqgo').onclick=()=>{EQS={a:Array(25).fill(null),i:0};trk('eq_start');eqQ()};
 }
@@ -935,7 +944,7 @@ function eqDone(){
   try{localStorage.setItem('iqmax8.eq',JSON.stringify({tot,sc,at:Date.now()}))}catch(e){}
   trk('eq_finish',tot);EQS=null;
   const low=[...EQK].sort((a,b)=>sc[a]-sc[b]).slice(0,2),share=E.text(tot);
-  $('#eqstage').innerHTML=`<div class="score"><div class="scorebox"><span>${E.score}</span><div class="n">${tot}</div><p style="margin:.2em 0 0;font-size:20px"><b>${E.lv[lv]}</b></p><p class="small" style="margin:.6em 0 0">${E.note}</p></div>
+  $('#eqstage').innerHTML=`${maxi(MX().eqr,1)}<div class="score"><div class="scorebox"><span>${E.score}</span><div class="n">${tot}</div><p style="margin:.2em 0 0;font-size:20px"><b>${E.lv[lv]}</b></p><p class="small" style="margin:.6em 0 0">${E.note}</p></div>
   <div><div class="bars">${EQK.map(k=>`<div class="bar"><span>${E.D[k]}</span><div class="t"><i style="width:${sc[k]}%"></i></div><b>${sc[k]}</b></div>`).join('')}</div>
   <h3 style="margin-top:20px">${E.focus}</h3><ul>${low.map(k=>`<li><b>${E.D[k]}:</b> ${E.tip[k]}</li>`).join('')}</ul>
   <p class="small mut">${E.help}</p>
@@ -945,6 +954,20 @@ function eqDone(){
   $('#eqimg').onclick=()=>resultImage('eq',tot,E.lv[lv],EQK.map(k=>[E.D[k],sc[k],100]));
   $('#eqag').onclick=eqIntro;$('#eqiq').onclick=()=>{location.href='/test-iq/'};window.scrollTo({top:0});
 }
+
+/* ===== MAXI – linh vật ===== */
+const MXT={
+vi:{t:'Mình là Maxi! 30 câu trong 20 phút. Cứ bình tĩnh, câu nào khó thì để lại làm sau nhé.',q:'Chỉ 5 phút thôi! Làm nhanh rồi khoe điểm với bạn bè nha.',eq:'Câu nào cũng không có đúng sai đâu. Cứ trả lời thật lòng nhé!',
+r:['Xuất sắc! Gửi lời thách cho bạn bè xem ai vượt được bạn nào!','Rất tốt! Luyện thêm một chút là lên hạng đó.','Khá lắm! Xem lời giải để biết mình hụt ở dạng nào nhé.','Khởi đầu tốt rồi! Vào mục Học luyện 5 dạng, rồi thử lại nha.'],
+eqr:'Cảm ơn bạn đã trả lời thật lòng! Thử 2 gợi ý bên dưới trong tuần này nhé.',rk:'Bảng tuần này còn trống. Bạn có thể là người đứng đầu đó!',f:'Maxi – bạn đồng hành luyện tư duy mỗi ngày'},
+en:{t:"I'm Maxi! 30 questions in 20 minutes. Stay calm and skip the hard ones for later.",q:'Just 5 minutes! Go fast, then show your friends your score.',eq:'There are no right or wrong answers here. Just answer honestly!',
+r:['Brilliant! Challenge your friends and see who can beat you!','Great job! A little more practice and you will climb higher.','Nice! Check the solutions to see which type you missed.','Good start! Practise the 5 types in Learn, then try again.'],
+eqr:'Thanks for answering honestly! Try the 2 tips below this week.',rk:'This week is still empty. You could be number one!',f:'Maxi – your daily thinking buddy'},
+zh:{t:'我是 Maxi！20分钟30道题。别紧张，难题可以先跳过。',q:'只要5分钟！做完和朋友比比分数吧。',eq:'这里没有对错之分，照实回答就好！',
+r:['太棒了！向朋友发起挑战，看谁能超过你！','很好！再多练习一点就能更上一层楼。','不错！看看解析，找出哪种题型失分。','开了个好头！去“学习”练练5种题型，再来一次吧。'],
+eqr:'谢谢你真诚作答！这周试试下面的2条建议吧。',rk:'本周榜单还是空的，你可能就是第一名！',f:'Maxi – 你每天练思维的好伙伴'}};
+const MX=()=>MXT[lang]||MXT.vi;
+function maxi(msg,big){return `<div class="maxi${big?' big':''}"><img src="/img/maxi-240.webp" width="172" height="240" alt="Maxi" loading="lazy" decoding="async"><p>${msg}</p></div>`}
 
 /* ===== LAN TRUYỀN: chia sẻ, link thách đấu, ảnh kết quả ===== */
 const SHARE_PATH={iq:'/test-iq/',quick:'/test-iq-nhanh/',eq:'/test-eq/'};
@@ -1001,6 +1024,7 @@ async function resultImage(kind,score,label,rows){
   x.strokeStyle='#ffd2a8';x.lineWidth=40;[[930,260,170],[930,640,210]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.stroke()});
   rr(x,0,60,60,W-120,H-120,40);x.fillStyle='#ffffff';x.fill();
   x.textAlign='center';if(logo)x.drawImage(logo,W/2-210,120,420,90);
+  try{const mi=await new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src='/img/maxi-240.webp'});x.drawImage(mi,W-60-36-130,60+30,130,181)}catch(e){}
   x.fillStyle=OS;x.font=`800 40px ${F}`;x.letterSpacing='4px';x.fillText(X.imgT[kind],W/2,275);x.letterSpacing='0px';
   x.fillStyle=OR;x.font=`800 230px ${F}`;x.fillText(String(score),W/2,500);
   x.fillStyle=MUT;x.font=`600 40px ${F}`;x.fillText('/100 '+X.imgS,W/2,555);
@@ -1023,6 +1047,7 @@ function applyLang(){
   drawStats();mountDaily($('#daily'));drawSupport();drawRank();
   if($('#eqgo'))eqIntro();
   if($('#chal'))drawChallenge();
+  document.querySelectorAll('[data-mx]').forEach(e=>e.textContent=MX()[e.dataset.mx]);
   if($('#stage').innerHTML)startGame(curGame==='daily'||!gameTimer?curGame:'daily');
   if($('#lesson').innerHTML)showLesson(curL);
   if(tState==='run')showQ();else if(tState==='result'){const o=!!$('#cert .certw');showResult();if(o)openCert()}else if($('#tstage').innerHTML)testIntro();
@@ -1195,7 +1220,7 @@ function drawRank(noLoad){drawInstall();
   if(dbState==='wait')body=`<p class="mut">${t('rk.load')}</p>`;
   else if(dbState!=='ok')body=`<div class="rnote">${t('rk.err')}</div>`;
   else{const L=rkRows;
-    body=L.length?`<table class="rtbl"><thead><tr><th>#</th><th>${t('rk.name')}</th><th>${t('rk.score')}</th><th class="hm">${t('rk.right')}</th><th class="hm">${t('rk.time')}</th><th class="hm">${t('rk.date')}</th></tr></thead><tbody>${L.map((e,i)=>`<tr class="${e.is_me?'me':''}"><td>${i<3?`<span class="medal m${i+1}">${i+1}</span>`:i+1}</td><td><b>${esc(e.name||'?')}</b>${e.is_me?` <span class="tag">${t('rk.you')}</span>`:''}</td><td class="n">${+e.score}</td><td class="hm">${+e.correct}/30</td><td class="hm">${fmt(+e.time_s)}</td><td class="hm">${new Date(e.created_at).toLocaleDateString(t('loc'))}</td></tr>`).join('')}</tbody></table>`:`<div class="rnote">${t('rk.empty')}</div>`}
+    body=L.length?`<table class="rtbl"><thead><tr><th>#</th><th>${t('rk.name')}</th><th>${t('rk.score')}</th><th class="hm">${t('rk.right')}</th><th class="hm">${t('rk.time')}</th><th class="hm">${t('rk.date')}</th></tr></thead><tbody>${L.map((e,i)=>`<tr class="${e.is_me?'me':''}"><td>${i<3?`<span class="medal m${i+1}">${i+1}</span>`:i+1}</td><td><b>${esc(e.name||'?')}</b>${e.is_me?` <span class="tag">${t('rk.you')}</span>`:''}</td><td class="n">${+e.score}</td><td class="hm">${+e.correct}/30</td><td class="hm">${fmt(+e.time_s)}</td><td class="hm">${new Date(e.created_at).toLocaleDateString(t('loc'))}</td></tr>`).join('')}</tbody></table>`:`${maxi(MX().rk,1)}<div class="rnote">${t('rk.empty')}</div>`}
   box.innerHTML=prizeHTML()+tabs+body+`<div class="rnote small">${t('rk.rules')}</div>`;
   if(PRIZE.on){tickPrize();if(!pzTimer)pzTimer=setInterval(tickPrize,30000)}
   $('#rkt').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k)rkTab=b.dataset.k;if(b.dataset.l)rkLang=b.dataset.l;dbState='wait';drawRank(true);loadRank()};

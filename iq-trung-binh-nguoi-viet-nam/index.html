@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IQ MAX8","url":"https://iqmax8.com/","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":["vi","en","zh"],"description":"Câu đố tư duy logic miễn phí: chơi, học 5 dạng tư duy và thi 30 câu, xem điểm ngay.","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"},"publisher":{"@type":"Organization","name":"Hồng Vũ AI Media Group"}}</script>
 
-<meta name="claude:search" content="IQ MAX8: trang web luyện tư duy logic bằng tiếng Việt, tiếng Anh và tiếng Trung, có câu đố hằng ngày, trò chơi tốc độ và leo tháp, 5 bài học có lời giải và bài thi 30 câu tính giờ chấm điểm từng kỹ năng. Đề hình và số được sinh tự động mỗi lần. Giao diện cam trắng, logo số 8 trong ô cam, giống các trang test IQ trực tuyến nhưng miễn phí và minh bạch.">
+<meta name="claude:search" content="IQ MAX8: trang web luyện tư duy logic bằng tiếng Việt, tiếng Anh và tiếng Trung, có câu đố hằng ngày, trò chơi tốc độ và leo tháp, 5 bài học có lời giải và bài thi 30 câu tính giờ chấm điểm từng kỹ năng. Đề hình và số được sinh tự động mỗi lần. Giao diện cam trắng, logo chú cáo Maxi, giống các trang test IQ trực tuyến nhưng miễn phí và minh bạch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -57,7 +57,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offs
 header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 header .wrap{display:flex;align-items:center;gap:10px;min-height:64px;flex-wrap:wrap}
 .logo{margin-right:auto;display:flex;align-items:center;text-decoration:none;color:var(--ink)}
-.logo svg{height:36px;width:auto}
+.logo svg{height:30px;width:auto}.logo .lgmx{height:46px;width:auto;margin-right:6px}
 nav{display:flex;gap:2px;flex-wrap:wrap}
 nav a{text-decoration:none;padding:8px 13px;border-radius:10px;font-weight:600;min-height:44px;display:flex;align-items:center}
 nav a.on{background:var(--os);color:var(--on-os)}
@@ -66,7 +66,7 @@ nav a.on{background:var(--os);color:var(--on-os)}
 .lang button.on{background:var(--ink);color:var(--bg)}
 </style>
 <header><div class="wrap">
-<a class="logo" href="#home" aria-label="IQ MAX8"><svg viewBox="0 0 260 56" aria-hidden="true"><rect width="56" height="56" rx="12.3" fill="#ff6a00"/><g fill="none" stroke="#fff" stroke-width="5.6"><circle cx="28" cy="19.6" r="7.3"/><circle cx="28" cy="35.3" r="9"/></g><path d="M43.1 7.8 L44.6 11.4 L48.2 12.9 L44.6 14.3 L43.1 17.9 L41.7 14.3 L38.1 12.9 L41.7 11.4 Z" fill="#fff"/><g transform="translate(66 8)" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M4 4 V36"/><circle cx="30" cy="20" r="14.5"/><path d="M37.5 29.5 L45 37"/><g transform="translate(10 0)"><path d="M58 36 V4 L71 22 L84 4 V36"/><path d="M95 36 L107.5 4 L120 36 M99.8 25 H115.2"/><path d="M130 4 L150 36 M150 4 L130 36"/></g></g><g stroke="#ff6a00" transform="translate(10 0)"><circle cx="167" cy="11.5" r="7.5"/><circle cx="167" cy="27.5" r="8.5"/></g></g></svg></a>
+<a class="logo" href="#home" aria-label="IQ MAX8"><img class="lgmx" src="/img/maxi-240.webp" width="172" height="240" alt="" decoding="async" fetchpriority="high"><svg viewBox="62 0 198 56" aria-hidden="true"><g transform="translate(66 8)" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><g stroke="currentColor"><path d="M4 4 V36"/><circle cx="30" cy="20" r="14.5"/><path d="M37.5 29.5 L45 37"/><g transform="translate(10 0)"><path d="M58 36 V4 L71 22 L84 4 V36"/><path d="M95 36 L107.5 4 L120 36 M99.8 25 H115.2"/><path d="M130 4 L150 36 M150 4 L130 36"/></g></g><g stroke="#ff6a00" transform="translate(10 0)"><circle cx="167" cy="11.5" r="7.5"/><circle cx="167" cy="27.5" r="8.5"/></g></g></svg></a>
 <nav><a href="#home" data-v="home" data-t="nav.home">Trang chủ</a><a href="#play" data-v="play" data-t="nav.play">Chơi</a><a href="#learn" data-v="learn" data-t="nav.learn">Học</a><a href="#test" data-v="test" data-t="nav.test">Thi</a><a href="#rank" data-v="rank" data-t="nav.rank">Xếp hạng</a><a href="#support" data-v="support" data-t="nav.sup">Ủng hộ</a></nav>
 <div class="lang" role="group" aria-label="Language"><button data-l="vi">VI</button><button data-l="en">EN</button><button data-l="zh">中文</button></div>
 </div></header>
@@ -378,7 +378,7 @@ footer p{margin:.3em 0;max-width:62em}
 @media(max-width:640px){
   .wrap{padding:0 12px}
   header .wrap{min-height:52px;flex-wrap:nowrap;gap:8px}
-  .logo svg{height:28px}
+  .logo svg{height:24px}.logo .lgmx{height:38px;margin-right:4px}
   .lang button{min-height:34px;padding:4px 8px;font-size:13px}
   nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:var(--bg);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #7a3a0012}
   nav a{flex-direction:column;justify-content:center;min-height:48px;padding:4px 2px;font-size:11.5px;line-height:1.15;text-align:center;border-radius:10px}
@@ -1163,7 +1163,7 @@ async function drawPrem(){
   const im=$('#pimg');if(im)im.src=pv.toDataURL('image/jpeg',.9);
 }
 let logoImg=null;
-function getLogo(){if(logoImg)return Promise.resolve(logoImg);return new Promise(res=>{const sv=document.querySelector('header .logo svg').outerHTML.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="520" height="112" ').replace(/currentColor/g,'#2b211b');const im=new Image();im.onload=()=>{logoImg=im;res(im)};im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv)})}
+function getLogo(){if(logoImg)return Promise.resolve(logoImg);const ld=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});const sv=document.querySelector('header .logo svg').outerHTML.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="396" height="112" ').replace(/currentColor/g,'#2b211b');return Promise.all([ld('/img/maxi-240.webp'),ld('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv))]).then(([m,t])=>{if(!t)return null;const c=document.createElement('canvas');c.width=520;c.height=112;const x=c.getContext('2d');let o=62;if(m){x.drawImage(m,18,0,80,112);o=106}x.drawImage(t,o,0,396,112);logoImg=c;return c})}
 function rr(x,c,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
 function wrap(x,txt,X,Y,maxW,lh){const words=lang==='zh'?[...txt]:txt.split(' ');let line='',y=Y;for(const w of words){if(lang==='zh'&&/[，。、；：！？）]/.test(w)){line+=w;continue}const test=line?(lang==='zh'?line+w:line+' '+w):w;if(x.measureText(test).width>maxW&&line){x.fillText(line,X,y);line=w;y+=lh}else line=test}x.fillText(line,X,y)}
 async function drawCert(){

@@ -324,6 +324,7 @@ nav a.on{background:var(--os);color:var(--on-os)}
 .seop table{border-collapse:collapse;margin:10px 0;max-width:780px;width:100%}.seop td,.seop th{border:1px solid var(--line);padding:8px 10px;text-align:left}
 .flinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:0;list-style:none}.flinks a{color:#ffc795}
 html:not([lang=vi]) .seoc,html:not([lang=vi]) .seop{display:none}
+.enc{margin:.9em 0 0;padding:12px 14px;border-radius:14px;background:var(--soft,#fff3e8);border:1px solid var(--line);font-size:15px;line-height:1.5;text-align:left}.enc a{color:var(--os)}
 .rnote{background:var(--tint);border-radius:14px;padding:14px 16px;margin:14px 0 48px}
 .rsub{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .rsub input{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--page);color:var(--ink);min-width:0;flex:1}
@@ -797,12 +798,34 @@ function finish(){
   TS.qs.forEach((q,i)=>{const ok=TS.ans[i]===q.ans;by[q.ty]=by[q.ty]||[0,0];by[q.ty][1]++;wmax+=q.lv;if(ok){right++;w+=q.lv;by[q.ty][0]++}});
   const score=Math.round(w/wmax*100),rk=score>=85?0:score>=70?1:score>=50?2:3,quick=!!TS.quick,rec=!quick&&score>st.best.test;
   if(rec){st.best.test=score;save();drawStats()}
-  LAST={qs:TS.qs,ans:TS.ans,score,right,used,by,rk,rec,quick,at:Date.now(),id:certId()};trk(quick?'quick_finish':'test_finish',score);TS=null;tState='result';
+  const kind=quick?'quick':'test',L18=st.last18||{},prev=L18[kind];st.last18={...L18,[kind]:score};save();
+  LAST={qs:TS.qs,ans:TS.ans,score,right,used,by,rk,rec,quick,prev,at:Date.now(),id:certId()};trk(quick?'quick_finish':'test_finish',score);TS=null;tState='result';
   showResult();window.scrollTo({top:0});
 }
+
+/* ===== Lời khích lệ sau khi nộp bài (thang 100 giữ nguyên, quyết định Chủ tịch 25/12/2026) ===== */
+const ENC={
+ vi:{b:['Tuyệt vời! Bạn suy luận nhanh và chính xác, thuộc nhóm điểm cao nhất.','Rất tốt! Tư duy của bạn nhạy bén, luyện thêm vài dạng là chạm mức xuất sắc.','Khá vững! Bạn đã nắm được các quy luật chính. Mỗi ngày một câu đố, điểm sẽ lên nhanh.','Khởi đầu tốt! Đề có nhiều câu khó dành cho người lớn. Mỗi lần làm bạn sẽ quen dạng bài và tiến bộ rõ.'],
+  st:(x,a,b)=>`Điểm mạnh: <b>${x}</b> (${a}/${b}).`,wk:x=>`Nên luyện thêm: <b>${x}</b>, xem <a href="#learn">bài học có lời giải</a>.`,bd:x=>`🏅 Huy hiệu: <b>Bậc thầy ${x}</b>`,
+  up:d=>`📈 Tăng <b>${d}</b> điểm so với lần trước. Cố lên!`,eq:'Bằng điểm lần trước, giữ phong độ nhé!',dn:p=>`Lần trước bạn được ${p}. Mỗi lần là một đề mới, thử lại sẽ tốt hơn!`},
+ en:{b:['Excellent! You reason quickly and accurately, right at the top of the scale.','Great work! Your thinking is sharp; practise a few question types to reach the top band.','Solid! You have the main patterns down. One puzzle a day and your score will climb fast.','Good start! The test has many hard questions for adults. Each try makes the patterns more familiar.'],
+  st:(x,a,b)=>`Strongest: <b>${x}</b> (${a}/${b}).`,wk:x=>`Practise next: <b>${x}</b>, see the <a href="#learn">lessons with worked solutions</a>.`,bd:x=>`🏅 Badge: <b>${x} master</b>`,
+  up:d=>`📈 Up <b>${d}</b> points from last time. Keep going!`,eq:'Same score as last time, nice and steady!',dn:p=>`Last time you scored ${p}. Every test is new, so try again!`},
+ zh:{b:['太棒了！你推理又快又准，处于最高分段。','很好！你的思维很敏锐，再练几种题型就能达到卓越。','很扎实！你已掌握主要规律，每天一道题，分数会很快提升。','好的开始！本测试有许多面向成人的难题，多做几次就会熟悉题型、明显进步。'],
+  st:(x,a,b)=>`优势：<b>${x}</b>（${a}/${b}）。`,wk:x=>`建议练习：<b>${x}</b>，查看<a href="#learn">附详解的课程</a>。`,bd:x=>`🏅 徽章：<b>${x}大师</b>`,
+  up:d=>`📈 比上次提高 <b>${d}</b> 分，继续加油！`,eq:'与上次持平，保持状态！',dn:p=>`上次你得了 ${p} 分。每次都是新题，再试一次会更好！`}};
+function encBox(R){try{const E=ENC[lang]||ENC.vi,TN=T().TN;
+ const sk=TYPES.map(x=>{const [a,b]=R.by[x]||[0,0];return {x,a,b,p:b?a/b:0}}).filter(o=>o.b>0);
+ const best=[...sk].sort((u,v)=>v.p-u.p||v.b-u.b)[0],worst=[...sk].sort((u,v)=>u.p-v.p||v.b-u.b)[0];
+ let h=`<p style="margin:.2em 0">${E.b[R.rk]}</p>`;
+ if(best&&best.a>0)h+=`<p style="margin:.2em 0">${E.st(TN[best.x],best.a,best.b)}</p>`;
+ if(worst&&best&&worst.x!==best.x&&worst.p<1)h+=`<p style="margin:.2em 0">${E.wk(TN[worst.x])}</p>`;
+ const bdg=sk.filter(o=>o.b>=3&&o.p>=.8).map(o=>E.bd(TN[o.x]));if(bdg.length)h+=`<p style="margin:.2em 0">${bdg.join(' · ')}</p>`;
+ if(typeof R.prev==='number'){const d=R.score-R.prev;h+=`<p style="margin:.2em 0">${d>0?E.up(d):d===0?E.eq:E.dn(R.prev)}</p>`}
+ return `<div class="enc">${h}</div>`}catch(e){console.warn('enc',e&&e.message);return ''}}
 function showResult(){
   const R=LAST,rank=t('RK')[R.rk],share=R.quick?t('q.text',R.score,R.right):t('r.text',R.score,R.right,rank);
-  $('#tstage').innerHTML=`${maxi(MX().r[R.rk],1)}<div class="score"><div class="scorebox"><span>${t('r.score')}</span><div class="n">${R.score}</div><p style="margin:.2em 0 0;font-size:20px"><b>${rank}</b>${R.rec?' · '+t('rec'):''}</p><p style="margin:.6em 0 0">${R.quick?t('q.line',R.right,fmt(R.used)):t('r.line',R.right,fmt(R.used))}</p><p class="small" style="margin:.6em 0 0">${t(R.quick?'q.note':'r.note')}</p></div>
+  $('#tstage').innerHTML=`${maxi(MX().r[R.rk],1)}<div class="score"><div class="scorebox"><span>${t('r.score')}</span><div class="n">${R.score}</div><p style="margin:.2em 0 0;font-size:20px"><b>${rank}</b>${R.rec?' · '+t('rec'):''}</p><p style="margin:.6em 0 0">${R.quick?t('q.line',R.right,fmt(R.used)):t('r.line',R.right,fmt(R.used))}</p><p class="small" style="margin:.6em 0 0">${t(R.quick?'q.note':'r.note')}</p>${encBox(R)}</div>
   <div><h3>${t('r.skills')}</h3><div class="bars">${TYPES.map(x=>{const [a,b]=R.by[x],p=Math.round(a/b*100);return `<div class="bar"><span>${T().TN[x]}</span><div class="t"><i style="width:${p}%"></i></div><b>${a}/${b}</b></div>`}).join('')}</div>
   ${vsLine(R.quick?'quick':'iq',R.score)}<h3 style="margin-top:20px">${t('r.share')}</h3><div id="shbar"></div><div class="shb" style="margin-top:10px"><button class="btn2" id="again">${t('r.again')}</button>${R.quick?` <button class="btn2" id="qimg">🖼 ${V().img}</button>`:''} ${R.quick?`<button class="btn" id="qfull">${t('q.full')}</button>`:`<button class="btn" id="certb">${t('cert.btn')}</button>`}</div><p class="thx small">${t('sup.after')} <a href="#support">${t('sup.afterL')}</a></p><div id="rsub"></div></div></div>
   <div id="cert"></div><h3 style="margin-top:28px">${t('r.rev')}</h3><div id="rv"></div>`;

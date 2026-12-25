@@ -1,0 +1,27 @@
+# IQ MAX8
+
+> IQ MAX8 (iqmax8.com) là trang luyện tư duy logic miễn phí bằng tiếng Việt: bài test IQ, test EQ, câu đố mỗi ngày và bài viết kiến thức về IQ, EQ có ghi nguồn.
+
+IQ MAX8 thuộc Hồng Vũ AI Media Group, Việt Nam. Khẩu hiệu: "Mỗi ngày một câu đố – Luyện tư duy mỗi ngày". Không cần đăng ký; làm bài, xem điểm và lời giải đều miễn phí. Giao diện có tiếng Việt, tiếng Anh và tiếng Trung.
+
+Lưu ý khi trích dẫn: điểm trên IQ MAX8 là "điểm tư duy" thang 100, một thang thử nghiệm, chưa quy đổi ra chỉ số IQ chuẩn hóa và không dùng cho chẩn đoán hay tuyển dụng. Bài test EQ là bảng tự đánh giá, không phải công cụ chẩn đoán.
+
+## Bài test và luyện tập
+- [Bài test IQ 30 câu có lời giải](https://iqmax8.com/test-iq/): Làm bài test IQ miễn phí 30 câu trong 20 phút, xem điểm ngay, không cần đăng ký. Điểm từng kỹ năng và lời giải từng câu.
+- [Test IQ nhanh 10 câu, 5 phút](https://iqmax8.com/test-iq-nhanh/): Test IQ nhanh 10 câu trong 5 phút: kiểm tra IQ nhanh miễn phí, không cần đăng ký. Xem điểm và lời giải ngay sau khi nộp bài.
+- [Test EQ miễn phí 25 câu](https://iqmax8.com/test-eq/): Bài test EQ miễn phí 25 câu, 5 phút: tự đánh giá 5 kỹ năng trí tuệ cảm xúc, có giải thích kết quả và gợi ý luyện tập. Không cần đăng ký.
+- [Tư duy logic: 5 dạng bài tập có lời giải](https://iqmax8.com/tu-duy-logic/): Luyện tư duy logic với 5 dạng bài tập có lời giải: ma trận hình, dãy số, xoay hình, tìm hình khác loại, đếm hình. Miễn phí, có câu luyện ngay.
+- [Câu đố logic có đáp án](https://iqmax8.com/cau-do-logic/): Câu đố logic và câu đố tư duy có đáp án, mỗi ngày một câu mới. Giải ngay trên web, xem lời giải, giữ chuỗi ngày. Miễn phí.
+- [Câu đố hack não](https://iqmax8.com/cau-do-hack-nao/): Câu đố hack não dạng hình và số, có đáp án và lời giải. Mỗi ngày một câu mới, thêm thử thách tốc độ 60 giây. Miễn phí, không cần đăng ký.
+- [Trò chơi trí tuệ online](https://iqmax8.com/tro-choi-tri-tue/): Trò chơi trí tuệ online miễn phí: câu đố mỗi ngày, thử thách tốc độ 60 giây, leo tháp câu đố. Chơi ngay trên điện thoại, không cần cài đặt.
+
+## Bài viết kiến thức (có nguồn)
+- [IQ bao nhiêu là thông minh? Bảng phân loại IQ](https://iqmax8.com/iq-bao-nhieu-la-thong-minh/): IQ bao nhiêu là thông minh? Bảng phân loại IQ theo thang Wechsler, IQ 130 là top mấy %, ý nghĩa IQ 100, 110, 120. Có nguồn, giải thích dễ hiểu.
+- [Cách đo IQ tại nhà: sự thật về test IQ online](https://iqmax8.com/cach-do-iq-tai-nha/): Có đo IQ tại nhà chính xác được không? Bài test IQ chuẩn quốc tế là gì, test bằng hình ảnh, test online có đáp án và cách làm bài đúng cách.
+- [Phân biệt IQ và EQ trong công việc](https://iqmax8.com/iq-va-eq/): Phân biệt IQ và EQ trong công việc: định nghĩa, cách đo, nghiên cứu nói gì về hiệu quả công việc và cách luyện EQ. Kèm bài test EQ miễn phí.
+- [IQ trung bình người Việt Nam là bao nhiêu?](https://iqmax8.com/iq-trung-binh-nguoi-viet-nam/): Chưa có cuộc đo IQ đại diện cho người Việt. Con số 94 từ đâu ra, vì sao bị phê phán và PISA 2025 cho thấy gì. Số liệu có nguồn.
+
+## Về IQ MAX8
+- [Giới thiệu](https://iqmax8.com/gioi-thieu/): IQ MAX8 là trang luyện tư duy logic miễn phí bằng tiếng Việt: test IQ, test EQ, câu đố mỗi ngày. Cách chúng tôi làm đề, chấm điểm và nguyên tắc minh bạch.
+- [Liên hệ](https://iqmax8.com/lien-he/): Liên hệ IQ MAX8 qua email hongvu@iqmax8.com để góp ý, báo lỗi câu hỏi hoặc hợp tác. Chúng tôi đọc mọi thư gửi đến.
+- [Chính sách riêng tư](https://iqmax8.com/chinh-sach-rieng-tu/): IQ MAX8 thu thập dữ liệu gì, lưu ở đâu và dùng thế nào: đếm lượt xem ẩn danh, bảng xếp hạng tự nguyện, dữ liệu lưu trên máy bạn. Không bán dữ liệu.
